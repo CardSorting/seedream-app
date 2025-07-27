@@ -211,49 +211,53 @@ export default function Marketplace() {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
             {filteredProducts.map((item) => (
               <div key={item.product.id} className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-                {item.image.localPath && (
-                  <div className="aspect-square relative bg-white p-4">
-                    <Image
-                      src={item.image.localPath}
-                      alt={item.product.title}
-                      fill
-                      className="object-contain"
-                    />
-                  </div>
-                )}
-                
-                <div className="p-4">
-                  <div className="flex items-start justify-between mb-2">
-                    <h3 className="font-semibold text-gray-800 line-clamp-2 flex-1">
-                      {item.product.title}
-                    </h3>
-                    <span className="text-lg font-bold text-green-600 ml-2">
-                      ${item.product.price.toFixed(2)}
-                    </span>
-                  </div>
-                  
-                  <p className="text-sm text-gray-600 mb-2">
-                    by {item.vendor.businessName}
-                  </p>
-                  
-                  {item.product.description && (
-                    <p className="text-xs text-gray-500 line-clamp-2 mb-3">
-                      {item.product.description}
-                    </p>
+                <Link href={`/product/${item.product.id}`} className="block">
+                  {item.image.localPath && (
+                    <div className="aspect-square relative bg-white p-4">
+                      <Image
+                        src={item.image.localPath}
+                        alt={item.product.title}
+                        fill
+                        className="object-contain"
+                      />
+                    </div>
                   )}
                   
-                  <div className="flex items-center justify-between text-xs text-gray-500 mb-3">
-                    <span>{item.product.material}</span>
-                    {item.product.dimensions && (
-                      <span>{item.product.dimensions}</span>
+                  <div className="p-4">
+                    <div className="flex items-start justify-between mb-2">
+                      <h3 className="font-semibold text-gray-800 line-clamp-2 flex-1 hover:text-blue-600 transition-colors">
+                        {item.product.title}
+                      </h3>
+                      <span className="text-lg font-bold text-green-600 ml-2">
+                        ${item.product.price.toFixed(2)}
+                      </span>
+                    </div>
+                    
+                    <p className="text-sm text-gray-600 mb-2">
+                      by {item.vendor.businessName}
+                    </p>
+                    
+                    {item.product.description && (
+                      <p className="text-xs text-gray-500 line-clamp-2 mb-3">
+                        {item.product.description}
+                      </p>
                     )}
+                    
+                    <div className="flex items-center justify-between text-xs text-gray-500 mb-3">
+                      <span>{item.product.material}</span>
+                      {item.product.dimensions && (
+                        <span>{item.product.dimensions}</span>
+                      )}
+                    </div>
+                    
+                    <div className="flex items-center justify-between text-xs text-gray-400 mb-4">
+                      <span>{item.product.views} views</span>
+                      <span>{item.product.sales} sold</span>
+                    </div>
                   </div>
-                  
-                  <div className="flex items-center justify-between text-xs text-gray-400 mb-4">
-                    <span>{item.product.views} views</span>
-                    <span>{item.product.sales} sold</span>
-                  </div>
-                  
+                </Link>
+                
+                <div className="px-4 pb-4">
                   <button
                     onClick={() => addToCart(item.product.id)}
                     className="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium"
